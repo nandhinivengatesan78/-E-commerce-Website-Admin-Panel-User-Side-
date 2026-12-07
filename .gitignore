@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+shop-api/uploads/*
+!shop-api/uploads/seed-*
+!shop-api/uploads/.htaccess

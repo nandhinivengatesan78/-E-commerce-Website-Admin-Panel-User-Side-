@@ -1,32 +1,62 @@
-# E-commerce Website-Admin Panel-User Side
-ShopKart: a full-stack e-commerce website with a customer shop and an admin panel. Built with React, Tailwind CSS, PHP and MySQL.
-## About
-ShopKart is a small but complete online shop. Customers can browse products, add them to a cart and place orders. The shop owner logs into an admin panel to manage products, orders and customers.
+# ShopKart: E-commerce (User Side + Admin Panel)
 
-## Features
+React (Vite) + Tailwind CSS frontend, PHP (PDO) + MySQL API on XAMPP.
 
-### Customer side
-- Home page with banner, featured products and category links
-- Product list with category filter, search and price sorting
-- Product detail page with quantity selector
-- Register and login with hashed passwords and token authentication
-- Cart saved in localStorage, so it survives a refresh
-- Checkout that saves the order and reduces stock
-- My Orders page with order status
+## Requirements
+- XAMPP (Apache + MySQL, PHP 8.0 or newer)
+- Node.js 20.19+ or 22.12+
 
-### Admin panel
-- Admin-only login with role check
-- Dashboard with total products, orders, users and revenue
-- Add, edit and delete products with image upload (JPG, PNG, WEBP, max 2 MB)
-- View all orders, filter by status and update the status
-- Customer list
+## API setup
+1. Copy the `shop-api` folder to `C:\xampp\htdocs\shop-api`.
+2. Start **Apache** and **MySQL** in the XAMPP Control Panel.
+3. Open http://localhost/phpmyadmin, click **Import**, choose `shop-api/database.sql`, click **Go**.
+   It creates `shop_db` with 10 products. (Importing again resets all data.)
+4. Test: http://localhost/shop-api/products/list.php should show JSON.
 
-### Security
-- PDO prepared statements for every query
-- `password_hash()` and `password_verify()`
-- Token and role checked on every admin API endpoint
-- Image type, size and file name validated on upload
-- Order prices are read from the database, not from the browser
+## Client setup
+```
+cd shop-client
+npm install
+npm run dev
+```
+Open http://localhost:5173
 
-## Tech stack
-React (Vite), Tailwind CSS, React Router, PHP (PDO), MySQL, XAMPP
+## Admin login
+- URL: http://localhost:5173/admin/login
+- Email: `admin@shop.com`
+- Password: `Admin@123`
+
+Customers create their own account on the Register page.
+
+## Troubleshooting
+| Problem | Fix |
+|---|---|
+| Cannot reach the API | Start Apache. Check the folder is `htdocs\shop-api` (not `shop-api\shop-api`). |
+| Database connection failed | Start MySQL, import `database.sql`, check user/password/port in `config/db.php`. |
+| Apache on another port, e.g. 8080 | Copy `.env.example` to `.env`, set `VITE_API_URL=http://localhost:8080/shop-api`, restart `npm run dev`. |
+| Port 5173 is busy | Close the other Vite window. The API allows only port 5173. |
+| Image upload fails | Make sure `shop-api/uploads` is writable. |
+
+## Screenshots
+![Home page](docs/home.png)
+![Admin dashboard](docs/admin-dashboard.png)
+
+## Push to GitHub
+```
+git init
+git add .gitignore README.md shop-api/database.sql shop-api/config
+git commit -m "Add database schema and API configuration"
+git add shop-api
+git commit -m "Add PHP API endpoints for auth, products, orders and admin"
+git add shop-client/package.json shop-client/package-lock.json shop-client/index.html shop-client/vite.config.js
+git commit -m "Set up Vite, React and Tailwind client"
+git add shop-client/src/context shop-client/src/components shop-client/src/hooks shop-client/src/api.js shop-client/src/utils.js
+git commit -m "Add shared components, auth and cart context"
+git add shop-client/src/pages/admin
+git commit -m "Add admin panel pages"
+git add .
+git commit -m "Add user side pages, routing and screenshots"
+git branch -M main
+git remote add origin YOUR_REPO_URL
+git push -u origin main
+```
