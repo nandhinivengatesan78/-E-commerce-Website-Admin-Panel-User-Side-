@@ -1,4 +1,4 @@
-# -E-commerce-Website-Admin-Panel-User-Side-
+# E-commerce Website-Admin Panel-User Side
 ShopKart: a full-stack e-commerce website with a customer shop and an admin panel. Built with React, Tailwind CSS, PHP and MySQL.
 ## About
 ShopKart is a small but complete online shop. Customers can browse products, add them to a cart and place orders. The shop owner logs into an admin panel to manage products, orders and customers.
